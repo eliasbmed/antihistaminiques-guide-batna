@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Guide d'Étude - Antihistaminiques</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #667eea;
+            overflow-x: auto;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 1em;
+            transition: all 0.3s;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+        }
+
+        .nav-tab:hover {
+            background: #e9ecef;
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .phase-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 1.4em;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            line-height: 1.8;
+        }
+
+        .highlight-red { color: #fc8181; }
+        .highlight-blue { color: #63b3ed; }
+        .highlight-green { color: #68d391; }
+        .highlight-yellow { color: #fbd38d; }
+        .highlight-purple { color: #b794f4; }
+        .highlight-pink { color: #f687b3; }
+        .highlight-orange { color: #f6ad55; }
+
+        .drug-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .drug-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .drug-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .drug-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .checkbox-list {
+            list-style: none;
+        }
+
+        .checkbox-list li {
+            padding: 12px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            padding-left: 45px;
+        }
+
+        .checkbox-list li:hover {
+            background: #e9ecef;
+        }
+
+        .checkbox-list li::before {
+            content: '☐';
+            position: absolute;
+            left: 15px;
+            font-size: 1.5em;
+            color: #667eea;
+        }
+
+        .checkbox-list li.checked {
+            background: #c6f6d5;
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        .checkbox-list li.checked::before {
+            content: '☑';
+            color: #38a169;
+        }
+
+        .mnemonic-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-left: 5px solid #fdcb6e;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(253, 203, 110, 0.3);
+        }
+
+        .mnemonic-box::before {
+            content: '💡 ';
+            font-size: 1.5em;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fab1a0 0%, #ff7675 100%);
+            border-left: 5px solid #ff7675;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 118, 117, 0.3);
+        }
+
+        .warning-box::before {
+            content: '⚠️ ';
+            font-size: 1.5em;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #55efc4 0%, #00b894 100%);
+            border-left: 5px solid #00b894;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 184, 148, 0.3);
+        }
+
+        .success-box::before {
+            content: '✅ ';
+            font-size: 1.5em;
+        }
+
+        .flashcard-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .flashcard {
+            perspective: 1000px;
+            height: 200px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .flashcard-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .flashcard-back {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            transform: rotateY(180deg);
+            font-size: 1em;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e2e8f0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .generation-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+
+        .gen-1 {
+            background: #ffeaa7;
+            color: #fdcb6e;
+        }
+
+        .gen-2 {
+            background: #74b9ff;
+            color: #0984e3;
+        }
+
+        .h2-badge {
+            background: #a29bfe;
+            color: #6c5ce7;
+        }
+
+        .footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .nav-tab {
+                padding: 12px 15px;
+                font-size: 0.9em;
+            }
+            
+            .drug-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+        }
+
+        .emoji-large {
+            font-size: 2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 Guide d'Étude - Antihistaminiques</h1>
+            <p>Plan Algorithmique Complet pour USMLE</p>
+        </div>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('phase1')">🧬 Phase 1: Bases</button>
+            <button class="nav-tab" onclick="showSection('phase2')">🔴 Phase 2: Anti-H1</button>
+            <button class="nav-tab" onclick="showSection('phase3')">🔬 Phase 3: Structure</button>
+            <button class="nav-tab" onclick="showSection('phase4')">💊 Phase 4: Pharmacologie</button>
+            <button class="nav-tab" onclick="showSection('phase5')">🔵 Phase 5: Anti-H2</button>
+            <button class="nav-tab" onclick="showSection('strategies')">🎯 Stratégies</button>
+            <button class="nav-tab" onclick="showSection('checklist')">✅ Checklist</button>
+            <button class="nav-tab" onclick="showSection('recap')">📊 Récap</button>
+        </nav>
+
+        <div class="content">
+            <!-- PHASE 1 -->
+            <div id="phase1" class="section active">
+                <div class="phase-title">🧬 PHASE 1 : CONCEPTS FONDAMENTAUX</div>
+
+                <div class="card">
+                    <div class="card-title">🔬 Étape 1.1 : L'Histamine (Base)</div>
+                    <div class="code-block">
+<span class="highlight-green">💡 COMPRENDRE :</span>
+├── <span class="highlight-yellow">📌 Définition :</span> amine biogène, β-imidazoléthylamine
+├── <span class="highlight-yellow">🏭 Origine :</span> décarboxylation de l'histidine
+├── <span class="highlight-yellow">⚡ Rôle :</span> médiateur de l'allergie
+└── <span class="highlight-yellow">🎯 4 types de récepteurs :</span>
+    ├── <span class="highlight-red">🔴 H1</span> → muscles lisses, endothélium, cerveau
+    ├── <span class="highlight-blue">🔵 H2</span> → muqueuse gastrique, cœur, SNC
+    ├── <span class="highlight-purple">🟣 H3</span> → présynaptiques
+    └── <span class="highlight-orange">🟠 H4</span> → récemment décrits
+                    </div>
+                    <div class="mnemonic-box">
+                        <strong>MÉMORISER :</strong> "His-tamine = His-tidine décarboxylée"
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🛡️ Étape 1.2 : Principe des Antihistaminiques</div>
+                    <div class="code-block">
+<span class="highlight-green">✨ DÉFINITION :</span> Antagonistes compétitifs réversibles
+└── <span class="highlight-red">🚫</span> Bloquent les récepteurs (ne bloquent PAS la libération)
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 2 -->
+            <div id="phase2" class="section">
+                <div class="phase-title">🔴 PHASE 2 : ANTIHISTAMINIQUES H1</div>
+
+                <div class="card">
+                    <div class="card-title">📜 Chronologie Historique</div>
+                    <div class="code-block">
+<span class="highlight-green">🕰️ MÉMORISER L'ORDRE :</span>
+<span class="highlight-yellow">📅 1936</span> → Pyperoxanne (Bovet) - découverte
+<span class="highlight-yellow">📅 1937</span> → 929F (thymoxyéthyldiéthylamine) - <span class="highlight-red">⚠️ trop toxique</span>
+       └── <span class="highlight-blue">🔄 Remplacement O → N ou CH</span>
+           ├── 🅰️ Série A : Éthylènediamine
+           ├── 🅱️ Série B : Aminoéthanol/Benzhydrol
+           └── 🅲 Série C : Propylamine
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📊 Classification Générale</div>
+                    <div class="code-block">
+<span class="highlight-green">🌟 ANTI-H1 :</span>
+├── <span class="highlight-yellow">1️⃣ 1ère GÉNÉRATION (Anticholinergiques)</span>
+│   ├── <span class="highlight-red">😴 Effet : somnolence ++</span>
+│   ├── 🧠 Traverse la BHE
+│   └── <span class="highlight-red">⚠️ Effets secondaires :</span> sécheresse buccale, constipation
+│
+└── <span class="highlight-blue">2️⃣ 2ème GÉNÉRATION (Non-anticholinergiques)</span>
+    ├── <span class="highlight-green">✅ Effet : somnolence -</span>
+    ├── <span class="highlight-green">🚫🧠 Ne traverse PAS la BHE</span> (hydrophiles)
+    └── 🎯 Plus spécifiques des récepteurs H1
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">💊 Classes de la 1ère Génération</div>
+                    
+                    <h3 style="color: #667eea; margin: 20px 0;">🔹 Classe A : Dérivés Pipéraziniques</h3>
+                    <div class="drug-card">
+                        <div class="drug-name">💊 Cyclizine (Marzine®)</div>
+                        <span class="generation-badge gen-1">1ère génération</span>
+                        <div class="drug-info">
+                            <div class="info-item">
+                                <span class="info-label">Structure</span>
+                                2 cycles benzéniques + pipérazine
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Usage</span>
+                                🚗 Antiémétique, mal de transport
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Effet</span>
+                                😴 Somnolence
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="drug-card">
+                        <div class="drug-name">💊 Hydroxyzine (Atarax®)</div>
+                        <span class="generation-badge gen-1">1ère génération</span>
+                        <div class="drug-info">
+                            <div class="info-item">
+                                <span class="info-label">Structure</span>
+                                Pipérazine
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Usage</span>
+                                🤧 Antiallergique + 🤢 Antiémétique
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Effet</span>
+                                😴 Somnolence
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mnemonic-box">
+                        <strong>ASTUCE :</strong> "-zine" = pipérazine
+                    </div>
+
+                    <h3 style="color: #667eea; margin: 30px 0 20px 0;">🔹 Classe B : Dérivés Aminoéthanol/Benzhydrol</h3>
+                    <div class="drug-card">
+                        <div class="drug-name">💊 Diphénydramine (Nautamine®)</div>
+                        <span class="generation-badge gen-1">1ère génération</span>
+                        <div class="drug-info">
+                            <div class="info-item">
+                                <span class="info-label">Structure</span>
+                                Éthers dérivés du benzhydrol
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Usage</span>
+                                Antiallergique
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Effet</span>
+                                😴 Somnolence + Anticholinergique
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 style="color: #667eea; margin: 30px 0 20px 0;">🔹 Classe C : Dérivés Propylamine</h3>
+                    <div class="success-box">
+                        <strong>💪 CARACTÉRISTIQUE :</strong> Les plus puissants antagonistes H1
+                    </div>
+
+                    <div class="drug-card">
+                        <div class="drug-name">💊 Phéniramine (maléate)</div>
+                        <span class="generation-badge gen-1">1ère génération</span>
+                        <div class="drug-info">
+                            <div class="info-item">
+                                <span class="info-label">Noms commerciaux</span>
+                                Triatussil®, Fervex®
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Puissance</span>
+                                ⭐ Plus puissant
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Usage</span>
+                                Antiallergique
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="drug-card">
+                        <div class="drug-name">💊 Dexchlorphéniramine</div>
+                        <span class="generation-badge gen-1">1ère génération</span>
+                        <div class="drug-info">
+                            <div class="info-item">
+                                <span class="info-label">Noms commerciaux</span>
+                                Polaramine®, Célestamine®
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Puissance</span>
+                                ⭐ Plus puissant
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Usage</span>
+                                Antiallergique
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mnemonic-box">
+                        <strong>ASTUCE :</strong> "-phéniramine" = propylamine = LES PLUS PUISSANTS !
+                    </div>
+
+                    <h3 style="color: #667eea; margin: 30px 0 20px 0;">🔹 Classe D : Dérivés Phénothiazine</h3>
+                    <div class="drug-card">
+                        <div class="drug-name">💊 Prométhazine (Phénergan®)</div>
+                        <span class="generation-badge gen-1">1ère génération</span>
+                        <div class="drug-info">
+                            <div class="info-item">
+                                <span class="info-label">Structure</span>
+                                Phénothiazine + chaîne diméthylaminoéthyle
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Usage</span>
+                                🤧 Anti-H1, 😴 Hypnotique, 🛡️ Antiallergique
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Autres effets</span>
+                                Antisérotoninergique, Sédatif, Antalgique
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="drug-card">
+                        <div class="drug-name">💊 Oxomémazine (Doxergan®, Toplexil®)</div>
+                        <span class="generation-badge gen-1">1ère génération</span>
+                        <div class="drug-info">
+                            <div class="info-item">
+                                <span class="info-label">Structure</span>
+                                Phénothiazine + chaîne diméthylaminopropyle
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Usage</span>
+                                🤧 Antitussif
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Propriétés</span>
+                                Anesthésique local, Sédatif
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mnemonic-box">
+                        <strong>ASTUCE :</strong> "-azine" à la fin = phénothiazine
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">💊 Classes de la 2ème Génération</div>
+                    
+                    <h3 style="color: #667eea; margin: 20px 0;">🔹 Dérivés Pipéraziniques</h3>
+                    <div class="drug-card">
+                        <div class="drug-name">💊 Cétirizine (Zyrtec®, Virlix®)</div>
+                        <span class="generation-badge gen-2">2ème génération</span>
+                        <div class="drug-info">
+                            <div class="info-item">
+                                <span class="info-label">Structure</span>
+                                Pipérazine + COOH
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Usage</span>
+                                🤧 Rhinites/conjonctivites allergiques, Urticaire
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Avantage</span>
+                                ✅ Pas de somnolence (hydrophile)
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 style="color: #667eea; margin: 30px 0 20px 0;">🔹 Dérivés Pipéridiniques</h3>
+                    <div class="warning-box">
+                        <strong>⚠️ ATTENTION :</strong> Terfénadine (Teldane®) - RETIRÉ en 1997 en raison d'effets cardiaques rares mais graves
+                    </div>
+
+                    <div class="drug-card">
+                        <div class="drug-name">💊 Féxofénadine (Telfast®)</div>
+                        <span class="generation-badge gen-2">2ème génération</span>
+                        <div class="drug-info">
+                            <div class="info-item">
+                                <span class="info-label">Origine</span>
+                                Métabolite actif de la Terfénadine
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Usage</span>
+                                🤧 Rhinites allergiques
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Avantage</span>
+                                ✅ Pas de somnolence, Sécuritaire
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 3 -->
+            <div id="phase3" class="section">
+                <div class="phase-title">🔬 PHASE 3 : RELATION STRUCTURE-ACTIVITÉ</div>
+
+                <div class="card">
+                    <div class="card-title">⚖️ Histamine vs Antihistaminiques</div>
+                    <div class="code-block">
+<span class="highlight-red">🔴 HISTAMINE :</span>
+├── 🔬 Amine primaire (NH2)
+├── ⭕ 1 seul cycle aromatique
+└── 📐 Formes :
+    ├── ↔️ Étendue (IA) → fixation H1
+    └── 🔄 Compacte (IIB) → fixation H2
+
+<span class="highlight-blue">🛡️ ANTIHISTAMINIQUES H1 :</span>
+├── 🔬 Amine TERTIAIRE
+├── ⭕⭕ 2 groupes aromatiques
+└── 📝 Formule générale : Ar₁-X-chaîne(2-3C)-N(R)₂
+    où X = C, N, ou C-O
+
+<span class="highlight-yellow">🔑 DISTANCE CLÉ :</span> 2 atomes de carbone entre les 2 azotes
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🎯 Points Clés Structure-Activité</div>
+                    <div class="success-box">
+                        <strong>✨ POUR ACTIVITÉ OPTIMALE :</strong><br>
+                        ✅ Groupe amine tertiaire<br>
+                        ✅ Chaîne de 2-3 carbones<br>
+                        ✅ 2 groupes aromatiques<br>
+                        ✅ Antagonisme compétitif réversible
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 4 -->
+            <div id="phase4" class="section">
+                <div class="phase-title">💊 PHASE 4 : PROPRIÉTÉS PHARMACOLOGIQUES</div>
+
+                <div class="card">
+                    <div class="card-title">⚡ Mode d'Action</div>
+                    <div class="code-block">
+<span class="highlight-green">⚡ ACTION :</span>
+├── <span class="highlight-red">🚫 NE BLOQUENT PAS</span> la libération d'histamine
+├── 🛡️ Bloquent les récepteurs (antagonisme compétitif réversible)
+└── 🛡️ Action <span class="highlight-yellow">PRÉVENTIVE > curative</span>
+
+<span class="highlight-green">🎯 SITES D'ACTION :</span>
+├── 🩸 Réseau vasculaire (+++++)
+├── 🫁 Muscles lisses bronches (+++)
+├── 🦠 Muscles lisses intestin (+++)
+└── <span class="highlight-red">⚠️ Asthme (peu actifs)</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🧠 Effets Centraux et Secondaires</div>
+                    <div class="code-block">
+<span class="highlight-red">🧠 EFFETS CENTRAUX (1ère génération) :</span>
+├── 😴 Dépression centrale
+├── 💤 Somnolence
+└── 🔬 Causés par :
+    ├── 🔴 Effet anti-H1
+    └── 🚫 Action anticholinergique
+
+<span class="highlight-green">✅ ABSENCE D'EFFETS CENTRAUX (2ème génération) :</span>
+└── 💧 Hydrophilie → 🚫🧠 ne traverse pas BHE
+    Exemples : féxofénadine, cétirizine
+                    </div>
+
+                    <div class="warning-box">
+                        <strong>⚠️ EFFETS ANTICHOLINERGIQUES (1ère génération) :</strong><br>
+                        • Sécheresse buccale<br>
+                        • Constipation<br>
+                        • Risque de rétention urinaire<br>
+                        • Risque de glaucome<br>
+                        Exemples : prométhazine, diphénydramine
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🌟 Propriétés Associées</div>
+                    <div class="drug-card">
+                        <div class="drug-name">🤧 Antitussives</div>
+                        <div class="info-item">
+                            De nombreux anti-H1 ont des propriétés antitussives<br>
+                            Exemple : Bromphéniramine dans DENORAL®
+                        </div>
+                    </div>
+
+                    <div class="drug-card">
+                        <div class="drug-name">🤢 Antiémétiques</div>
+                        <div class="info-item">
+                            Certains anti-H1 inhibent la CTZ (Chemoreceptor Trigger Zone)<br>
+                            Exemple : Cyclizines
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 5 -->
+            <div id="phase5" class="section">
+                <div class="phase-title">🔵 PHASE 5 : ANTIHISTAMINIQUES H2</div>
+
+                <div class="card">
+                    <div class="card-title">🏥 Contexte - Ulcère Gastrique</div>
+                    <div class="code-block">
+<span class="highlight-red">⚠️ ULCÈRE GASTRIQUE :</span>
+└── ⚖️ Déséquilibre :
+    ├── 🔺 Production acide ↑
+    └── 🔻 Facteurs protecteurs ↓ (mucus, bicarbonate)
+
+<span class="highlight-blue">💊 TRAITEMENT :</span>
+├── 🛡️ Pansements gastriques
+└── 🔵 Anti-H2 (diminuent acidité)
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📜 Développement Historique des Anti-H2</div>
+                    <div class="code-block">
+<span class="highlight-green">🔬 ÉVOLUTION :</span>
+
+<span class="highlight-yellow">1️⃣</span> Histamine + Guanidine
+   └── ⚠️ Trop d'effets agonistes
+
+<span class="highlight-yellow">2️⃣</span> Allongement chaîne
+   └── 📈 Activité ↑ mais effets agonistes persistent
+
+<span class="highlight-yellow">3️⃣</span> Remplacement guanidine → thiourée
+   └── 💊 <span class="highlight-blue">BURINAMIDE</span> (1972) : actif mais ❌ pas par voie orale
+
+<span class="highlight-yellow">4️⃣</span> Addition groupe 5-méthyl
+   └── 💊 <span class="highlight-blue">MÉTIAMIDE</span> : ✅ absorption orale ++ 
+       MAIS ⚠️ toxicité rénale/hématologique
+
+<span class="highlight-yellow">5️⃣</span> Remplacement thioamide → cyanoguanide
+   └── 🌟 <span class="highlight-green">CIMÉTIDINE</span> : 1er anti-H2 utilisé en thérapeutique
+
+<span class="highlight-yellow">6️⃣</span> Remplacement noyau imidazole
+   ├── 💊 <span class="highlight-blue">RANITIDINE</span> (noyau furanne)
+   └── 💊 <span class="highlight-blue">FAMOTIDINE</span> (noyau thiazole)
+                    </div>
+                    <div class="mnemonic-box">
+                        <strong>ASTUCE :</strong> Tous les anti-H2 ont le suffixe "-tidine"
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🏆 Les 3 Anti-H2 Majeurs</div>
+                    
+                    <div class="drug-card">
+                        <div class="drug-name">1️⃣ CIMÉTIDINE (Tagamet®)</div>
+                        <span class="generation-badge h2-badge">Anti-H2</span>
+                        <div class="drug-info">
+                            <div class="info-item">
+                                <span class="info-label">🧪 Structure</span>
+                                Imidazole + cyanoguanide
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">🎯 Usage</span>
+                                RGO, ulcère gastrique/duodénal
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">📌 Particularité</span>
+                                1er anti-H2 commercial
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="drug-card">
+                        <div class="drug-name">2️⃣ RANITIDINE (Azantac®)</div>
+                        <span class="generation-badge h2-badge">Anti-H2</span>
+                        <div class="drug-info">
+                            <div class="info-item">
+                                <span class="info-label">🧪 Structure</span>
+                                Noyau furanne (remplace imidazole)
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">🎯 Usage</span>
+                                Ulcère, œsophagite par RGO, Zollinger-Ellison
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">📌 Particularité</span>
+                                Plus puissant que la cimétidine
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="drug-card">
+                        <div class="drug-name">3️⃣ FAMOTIDINE (Pepdine®)</div>
+                        <span class="generation-badge h2-badge">Anti-H2</span>
+                        <div class="drug-info">
+                            <div class="info-item">
+                                <span class="info-label">🧪 Structure</span>
+                                Noyau thiazole (remplace imidazole)
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">🎯 Usage</span>
+                                Ulcère, œsophagite par RGO, Zollinger-Ellison
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">📌 Particularité</span>
+                                Plus longue durée d'action
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box">
+                        <strong>✨ CARACTÉRISTIQUES COMMUNES :</strong><br>
+                        🛡️ Antagonistes réversibles compétitifs<br>
+                        🎯 Sélectifs des récepteurs H2<br>
+                        🔑 Suffixe : "-tidine"
+                    </div>
+                </div>
+            </div>
+
+            <!-- STRATEGIES -->
+            <div id="strategies" class="section">
+                <div class="phase-title">🎯 STRATÉGIES DE MÉMORISATION</div>
+
+                <div class="card">
+                    <div class="card-title">🧠 Technique 1 : Associations Mnémoniques</div>
+                    <div class="mnemonic-box">
+                        <strong>1ère GÉNÉRATION = 😴 SOMMEIL</strong><br>
+                        "-zine" (pipérazine, phénothiazine) = somnolence
+                    </div>
+                    <div class="success-box">
+                        <strong>2ème GÉNÉRATION = 🎯 SÉLECTIF</strong><br>
+                        Cétirizine, Féxofénadine = pas de somnolence
+                    </div>
+                    <div class="mnemonic-box">
+                        <strong>H2 = "-TIDINE" = 🏥 ESTOMAC</strong><br>
+                        Cimétidine, Ranitidine, Famotidine
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🃏 Technique 2 : Flashcards Interactives</div>
+                    <p style="margin-bottom: 20px;">Cliquez sur une carte pour la retourner !</p>
+                    <div class="flashcard-container">
+                        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <div>💊 Cyclizine</div>
+                                </div>
+                                <div class="flashcard-back">
+                                    <div>
+                                        🔴 Anti-H1<br>
+                                        Pipérazine<br>
+                                        🤢 Antiémétique<br>
+                                        🚗 Mal de transport
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <div>💊 Prométhazine</div>
+                                </div>
+                                <div class="flashcard-back">
+                                    <div>
+                                        🔴 Anti-H1<br>
+                                        Phénothiazine<br>
+                                        Phénergan®<br>
+                                        😴 Hypnotique
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <div>💊 Cétirizine</div>
+                                </div>
+                                <div class="flashcard-back">
+                                    <div>
+                                        🔴 Anti-H1<br>
+                                        2ème génération<br>
+                                        Zyrtec®<br>
+                                        ✅ Pas de somnolence
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <div>💊 Ranitidine</div>
+                                </div>
+                                <div class="flashcard-back">
+                                    <div>
+                                        🔵 Anti-H2<br>
+                                        Noyau furanne<br>
+                                        Azantac®<br>
+                                        🏥 Ulcère gastrique
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <div>💊 Phéniramine</div>
+                                </div>
+                                <div class="flashcard-back">
+                                    <div>
+                                        🔴 Anti-H1<br>
+                                        Propylamine<br>
+                                        💪 Plus puissant<br>
+                                        Fervex®
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <div>💊 Cimétidine</div>
+                                </div>
+                                <div class="flashcard-back">
+                                    <div>
+                                        🔵 Anti-H2<br>
+                                        Imidazole<br>
+                                        Tagamet®<br>
+                                        1er anti-H2
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🗺️ Technique 3 : Schéma Mental</div>
+                    <div class="code-block">
+<span class="highlight-green emoji-large">🌟 ANTIHISTAMINIQUES</span>
+├── <span class="highlight-red">🔴 H1</span>
+│   ├── <span class="highlight-yellow">1️⃣ 1ère GEN</span> (traverse BHE) ─── <span class="highlight-red">😴 Somnolence</span>
+│   │   ├── 🔹 Pipérazine (-zine)
+│   │   ├── 🔹 Aminoéthanol
+│   │   ├── 🔹 Propylamine (-phéniramine) = <span class="highlight-green">💪 PLUS PUISSANTS</span>
+│   │   └── 🔹 Phénothiazine (-azine)
+│   │
+│   └── <span class="highlight-blue">2️⃣ 2ème GEN</span> (ne traverse pas BHE) ─── <span class="highlight-green">✅ Pas somnolence</span>
+│       ├── 💊 Cétirizine
+│       └── 💊 Féxofénadine
+│
+└── <span class="highlight-blue">🔵 H2</span> (-tidine) ─── <span class="highlight-purple">🏥 Estomac</span>
+    ├── 💊 Cimétidine (imidazole)
+    ├── 💊 Ranitidine (furanne)
+    └── 💊 Famotidine (thiazole)
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🎓 Mémo Ultra-Rapide</div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                        <div class="mnemonic-box">
+                            <strong>🔴 ANTI-H1 :</strong><br>
+                            1️⃣ = 😴 (-zine, -azine, -phéniramine)<br>
+                            2️⃣ = ✅ (Cétirizine, Féxofénadine)
+                        </div>
+                        <div class="success-box">
+                            <strong>🔵 ANTI-H2 :</strong><br>
+                            Tous = -tidine = 🏥 Estomac
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHECKLIST -->
+            <div id="checklist" class="section">
+                <div class="phase-title">✅ CHECKLIST DE RÉVISION</div>
+
+                <div class="card">
+                    <div class="card-title">📗 Niveau 1 (Basique)</div>
+                    <div id="progress-1" class="progress-bar">
+                        <div class="progress-fill" style="width: 0%">0%</div>
+                    </div>
+                    <ul class="checkbox-list" data-level="1">
+                        <li onclick="toggleCheck(this)">🧬 Je peux définir l'histamine et son origine</li>
+                        <li onclick="toggleCheck(this)">🎯 Je connais les 4 types de récepteurs</li>
+                        <li onclick="toggleCheck(this)">⚖️ Je différencie H1 et H2</li>
+                        <li onclick="toggleCheck(this)">📊 Je connais les 2 générations d'anti-H1</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📘 Niveau 2 (Intermédiaire)</div>
+                    <div id="progress-2" class="progress-bar">
+                        <div class="progress-fill" style="width: 0%">0%</div>
+                    </div>
+                    <ul class="checkbox-list" data-level="2">
+                        <li onclick="toggleCheck(this)">📋 Je peux nommer 3 classes d'anti-H1 1ère génération</li>
+                        <li onclick="toggleCheck(this)">💊 Je connais 2 exemples de chaque classe</li>
+                        <li onclick="toggleCheck(this)">🏥 Je peux citer 3 anti-H2 avec leurs noms commerciaux</li>
+                        <li onclick="toggleCheck(this)">🧠 Je comprends pourquoi la 2ème génération ne cause pas de somnolence</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📕 Niveau 3 (Avancé)</div>
+                    <div id="progress-3" class="progress-bar">
+                        <div class="progress-fill" style="width: 0%">0%</div>
+                    </div>
+                    <ul class="checkbox-list" data-level="3">
+                        <li onclick="toggleCheck(this)">🔬 Je peux dessiner la structure générale des anti-H1</li>
+                        <li onclick="toggleCheck(this)">📜 Je comprends l'évolution historique des anti-H2</li>
+                        <li onclick="toggleCheck(this)">💊 Je connais les propriétés pharmacologiques spécifiques</li>
+                        <li onclick="toggleCheck(this)">🧪 Je peux expliquer la relation structure-activité</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- RECAP -->
+            <div id="recap" class="section">
+                <div class="phase-title">📊 TABLEAU RÉCAPITULATIF</div>
+
+                <div class="card">
+                    <div class="card-title">🎓 Vue d'Ensemble des Antihistaminiques</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Génération</th>
+                                    <th>Exemple</th>
+                                    <th>Nom Commercial</th>
+                                    <th>Effet Principal</th>
+                                    <th>💤 Somnolence</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>🔴 H1</td>
+                                    <td><span class="generation-badge gen-1">1ère</span></td>
+                                    <td>Cyclizine</td>
+                                    <td>Marzine®</td>
+                                    <td>🤢 Antiémétique</td>
+                                    <td>✅ Oui</td>
+                                </tr>
+                                <tr>
+                                    <td>🔴 H1</td>
+                                    <td><span class="generation-badge gen-1">1ère</span></td>
+                                    <td>Prométhazine</td>
+                                    <td>Phénergan®</td>
+                                    <td>😴 Hypnotique</td>
+                                    <td>✅ Oui</td>
+                                </tr>
+                                <tr>
+                                    <td>🔴 H1</td>
+                                    <td><span class="generation-badge gen-1">1ère</span></td>
+                                    <td>Phéniramine</td>
+                                    <td>Fervex®</td>
+                                    <td>💪 Plus puissant</td>
+                                    <td>✅ Oui</td>
+                                </tr>
+                                <tr>
+                                    <td>🔴 H1</td>
+                                    <td><span class="generation-badge gen-2">2ème</span></td>
+                                    <td>Cétirizine</td>
+                                    <td>Zyrtec®</td>
+                                    <td>🤧 Antiallergique</td>
+                                    <td>❌ Non</td>
+                                </tr>
+                                <tr>
+                                    <td>🔴 H1</td>
+                                    <td><span class="generation-badge gen-2">2ème</span></td>
+                                    <td>Féxofénadine</td>
+                                    <td>Telfast®</td>
+                                    <td>🤧 Antiallergique</td>
+                                    <td>❌ Non</td>
+                                </tr>
+                                <tr>
+                                    <td>🔵 H2</td>
+                                    <td><span class="generation-badge h2-badge">H2</span></td>
+                                    <td>Cimétidine</td>
+                                    <td>Tagamet®</td>
+                                    <td>🏥 Anti-ulcéreux</td>
+                                    <td>❌ Non</td>
+                                </tr>
+                                <tr>
+                                    <td>🔵 H2</td>
+                                    <td><span class="generation-badge h2-badge">H2</span></td>
+                                    <td>Ranitidine</td>
+                                    <td>Azantac®</td>
+                                    <td>🏥 Anti-ulcéreux</td>
+                                    <td>❌ Non</td>
+                                </tr>
+                                <tr>
+                                    <td>🔵 H2</td>
+                                    <td><span class="generation-badge h2-badge">H2</span></td>
+                                    <td>Famotidine</td>
+                                    <td>Pepdine®</td>
+                                    <td>🏥 Anti-ulcéreux</td>
+                                    <td>❌ Non</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🎯 Points Clés à Retenir</div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                        <div class="mnemonic-box">
+                            <strong>🔴 Anti-H1 (1ère Gen)</strong><br>
+                            • Traverse la BHE<br>
+                            • Somnolence ++<br>
+                            • Effets anticholinergiques<br>
+                            • Suffixes: -zine, -azine, -phéniramine
+                        </div>
+                        <div class="success-box">
+                            <strong>🔴 Anti-H1 (2ème Gen)</strong><br>
+                            • Ne traverse pas la BHE<br>
+                            • Pas de somnolence<br>
+                            • Plus sélectifs<br>
+                            • Exemples: Cétirizine, Féxofénadine
+                        </div>
+                        <div class="mnemonic-box">
+                            <strong>🔵 Anti-H2</strong><br>
+                            • Tous ont "-tidine"<br>
+                            • Ciblent l'estomac<br>
+                            • Anti-ulcéreux<br>
+                            • Pas de somnolence
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💡 <strong>Conseil d'utilisation :</strong> Utilisez les onglets pour naviguer entre les phases. Cliquez sur les cartes interactives et cochez votre progression !</p>
+            <p style="margin-top: 15px;">Créé pour la préparation USMLE • Bonne étude ! 📚✨</p>
+        </div>
+    </div>
+
+    <div class="scroll-top" onclick="scrollToTop()">
+        ⬆️
+    </div>
+
+    <script>
+        // Navigation entre sections
+        function showSection(sectionId) {
+            // Cacher toutes les sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Retirer la classe active de tous les onglets
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Afficher la section sélectionnée
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Activer l'onglet cliqué
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle checkbox
+        function toggleCheck(element) {
+            element.classList.toggle('checked');
+            updateProgress(element.closest('.checkbox-list').dataset.level);
+        }
+
+        // Update progress bar
+        function updateProgress(level) {
+            const list = document.querySelector(`.checkbox-list[data-level="${level}"]`);
+            const items = list.querySelectorAll('li');
+            const checkedItems = list.querySelectorAll('li.checked');
+            const percentage = Math.round((checkedItems.length / items.length) * 100);
+            
+            const progressBar = document.querySelector(`#progress-${level} .progress-fill`);
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+        }
+
+        // Scroll to top button
+        window.onscroll = function() {
+            const scrollTop = document.querySelector('.scroll-top');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Save progress to localStorage
+        window.addEventListener('beforeunload', function() {
+            const checkboxes = document.querySelectorAll('.checkbox-list li');
+            const checked = [];
+            checkboxes.forEach((cb, index) => {
+                if (cb.classList.contains('checked')) {
+                    checked.push(index);
+                }
+            });
+            localStorage.setItem('antihistaminiques-progress', JSON.stringify(checked));
+        });
+
+        // Load progress from localStorage
+        window.addEventListener('load', function() {
+            const saved = localStorage.getItem('antihistaminiques-progress');
+            if (saved) {
+                const checked = JSON.parse(saved);
+                const checkboxes = document.querySelectorAll('.checkbox-list li');
+                checked.forEach(index => {
+                    if (checkboxes[index]) {
+                        checkboxes[index].classList.add('checked');
+                    }
+                });
+                // Update all progress bars
+                updateProgress('1');
+                updateProgress('2');
+                updateProgress('3');
+            }
+        });
+    </script>
+</body>
+</html>
